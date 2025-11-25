@@ -91,9 +91,17 @@ export default function DayView() {
                 <p className="text-sm font-semibold text-foreground/70 mb-3">
                   {data.reading}
                 </p>
-                <p className="text-base font-semibold text-foreground leading-relaxed italic">
+                <p className="text-base font-semibold text-foreground leading-relaxed italic mb-4">
                   {data.verse}
                 </p>
+                <a 
+                  href={data.bibleLink} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-xs text-[hsl(var(--color-advent-card))] hover:underline font-medium"
+                >
+                  Voir le chapitre complet dans la Bible →
+                </a>
               </motion.div>
 
               {/* Key Understanding */}
