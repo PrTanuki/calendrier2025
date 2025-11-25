@@ -43,82 +43,81 @@
   --color-chart-4: hsl(var(--chart-4));
   --color-chart-5: hsl(var(--chart-5));
   
-  --font-sans: 'Fredoka', sans-serif;
+  --font-sans: 'Inter', sans-serif;
   --font-serif: 'Playfair Display', serif;
   
-  --radius: 1rem;
+  --radius: 0.5rem;
 }
 
 :root {
-  /* 
-     Palette inspired by image
-     Green Sidebar/Dark: #2F5E53 -> 166 33% 28%
-     Red: #E8554E -> 3 77% 61%
-     Pink: #F6A8C8 -> 335 80% 81%
-     Orange: #F5B078 -> 27 85% 72%
-     Light Green: #448866 -> 150 33% 40% (approx)
-     Bg: #E8E8DE -> 60 14% 89%
+  /* Modern Christmas Palette
+     Red: #B22222 -> 0 67% 42%
+     Green: #006400 -> 120 100% 20%
+     Gold: #D4AF37 -> 45 66% 52%
+     Background: #FFF9F3 -> 30 100% 98%
+     Text: #222222 -> 0 0% 13%
   */
   
-  --background: 60 14% 89%;
-  --foreground: 166 33% 28%;
+  --background: 30 100% 98%;
+  --foreground: 0 0% 13%;
 
   --card: 0 0% 100%;
-  --card-foreground: 166 33% 28%;
+  --card-foreground: 0 0% 13%;
 
   --popover: 0 0% 100%;
-  --popover-foreground: 166 33% 28%;
+  --popover-foreground: 0 0% 13%;
 
-  --primary: 166 33% 28%; /* Dark Green */
-  --primary-foreground: 0 0% 100%;
+  --primary: 0 67% 42%; /* Deep Red */
+  --primary-foreground: 0 0% 98%;
 
-  --secondary: 3 77% 61%; /* Soft Red */
-  --secondary-foreground: 0 0% 100%;
+  --secondary: 120 100% 20%; /* Forest Green */
+  --secondary-foreground: 0 0% 98%;
 
-  --muted: 166 20% 90%;
-  --muted-foreground: 166 30% 40%;
+  --muted: 30 20% 90%;
+  --muted-foreground: 0 0% 40%;
 
-  --accent: 27 85% 72%; /* Orange */
-  --accent-foreground: 166 33% 28%;
+  --accent: 45 66% 52%; /* Gold */
+  --accent-foreground: 0 0% 13%;
 
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 98%;
 
-  --border: 166 10% 80%;
-  --input: 166 10% 80%;
-  --ring: 166 33% 28%;
+  --border: 30 20% 90%;
+  --input: 30 20% 90%;
+  --ring: 45 66% 52%;
 
-  --radius: 1rem;
+  --radius: 0.75rem;
 }
 
 .dark {
-  --background: 166 33% 15%;
-  --foreground: 60 14% 90%;
+  /* Dark mode isn't explicitly requested but let's provide safe fallbacks or just mirror light for now as it's a specific theme */
+  --background: 0 0% 10%;
+  --foreground: 30 100% 98%;
 
-  --card: 166 33% 20%;
-  --card-foreground: 60 14% 90%;
+  --card: 0 0% 13%;
+  --card-foreground: 30 100% 98%;
 
-  --popover: 166 33% 20%;
-  --popover-foreground: 60 14% 90%;
+  --popover: 0 0% 13%;
+  --popover-foreground: 30 100% 98%;
 
-  --primary: 166 33% 40%;
-  --primary-foreground: 0 0% 100%;
+  --primary: 0 67% 50%;
+  --primary-foreground: 0 0% 98%;
 
-  --secondary: 3 77% 61%;
-  --secondary-foreground: 0 0% 100%;
+  --secondary: 120 60% 30%;
+  --secondary-foreground: 0 0% 98%;
 
-  --muted: 166 20% 25%;
-  --muted-foreground: 166 20% 70%;
+  --muted: 0 0% 20%;
+  --muted-foreground: 0 0% 60%;
 
-  --accent: 27 85% 72%;
-  --accent-foreground: 166 33% 28%;
+  --accent: 45 66% 52%;
+  --accent-foreground: 0 0% 13%;
 
   --destructive: 0 62% 30%;
   --destructive-foreground: 0 0% 98%;
 
-  --border: 166 20% 30%;
-  --input: 166 20% 30%;
-  --ring: 166 33% 40%;
+  --border: 0 0% 20%;
+  --input: 0 0% 20%;
+  --ring: 45 66% 52%;
 }
 
 @layer base {
@@ -129,6 +128,6 @@
     @apply font-sans antialiased bg-background text-foreground;
   }
   h1, h2, h3, h4, h5, h6 {
-    @apply font-sans; /* Fredoka is great for headings too */
+    @apply font-serif;
   }
 }

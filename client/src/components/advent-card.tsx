@@ -1,66 +1,55 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
-import { Lock } from "lucide-react";
+import { Lock, Star, Gift } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { CardColor, CardSize } from "@/lib/advent-data";
 
 interface AdventCardProps {
   day: number;
   isLocked: boolean;
   isToday: boolean;
-  color: CardColor;
-  size?: CardSize;
 }
 
-const colorMap = {
-  red: "bg-secondary text-white",
-  pink: "bg-[#F6A8C8] text-white",
-  green: "bg-primary text-white",
-  orange: "bg-accent text-white",
-  white: "bg-white text-primary",
-};
-
-const sizeMap = {
-  small: "h-28",
-  medium: "h-28",
-  large: "h-40",
-};
-
-export function AdventCard({ day, isLocked, isToday, color, size = 'small' }: AdventCardProps) {
+export function AdventCard({ day, isLocked, isToday }: AdventCardProps) {
   return (
     <motion.div
-      whileHover={!isLocked ? { scale: 1.02 } : {}}
-      whileTap={!isLocked ? { scale: 0.98 } : {}}
-      className="w-full h-full"
+      whileHover={!isLocked ? { scale: 1.05, y: -5 } : {}}
+      whileTap={!isLocked ? { scale: 0.95 } : {}}
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, delay: day * 0.05 }}
     >
       {isLocked ? (
-        <div className={cn(
-          "w-full rounded-3xl flex flex-col items-center justify-center relative overflow-hidden group cursor-not-allowed transition-all",
-          sizeMap[size],
-          "bg-muted opacity-80"
-        )}>
-          <div className="absolute inset-0 bg-black/5" />
-          <span className="font-sans font-bold text-muted-foreground/50 relative z-10 text-3xl">
+        <div className="aspect-square bg-muted/50 rounded-2xl flex flex-col items-center justify-center border-2 border-muted relative overflow-hidden group cursor-not-allowed">
+          <div className="absolute inset-0 bg-muted/20 backdrop-blur-[1px]" />
+          <span className="text-4xl font-serif text-muted-foreground/50 font-bold relative z-10 opacity-50">
             {day}
           </span>
           <Lock className="w-5 h-5 text-muted-foreground/40 mt-2 relative z-10" />
         </div>
       ) : (
-        <Link href={`/day/${day}`} className="block w-full h-full">
+        <Link href={`/day/${day}`}>
           <div
             className={cn(
-              "w-full h-full rounded-3xl flex items-center justify-center relative overflow-hidden cursor-pointer shadow-sm hover:shadow-md transition-all",
-              sizeMap[size],
-              colorMap[color]
+              "aspect-square rounded-2xl flex flex-col items-center justify-center border-2 relative overflow-hidden cursor-pointer transition-colors shadow-sm hover:shadow-md",
+              isToday
+                ? "bg-primary border-primary text-primary-foreground shadow-lg ring-4 ring-primary/20"
+                : "bg-card border-border hover:border-accent/50 text-foreground"
             )}
           >
-            <span className={cn("font-sans font-bold z-20", size === 'large' ? "text-7xl" : "text-5xl")}>
+            {/* Decorative elements */}
+            <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+              <Star className={cn("w-3 h-3 fill-current", isToday ? "text-accent" : "text-accent")} />
+            </div>
+            
+            {/* Content */}
+            <span className={cn("text-4xl font-serif font-bold", isToday ? "text-white" : "text-primary")}>
               {day}
             </span>
             
-            {/* Today Indicator */}
             {isToday && (
-              <div className="absolute inset-0 ring-4 ring-yellow-400/50 rounded-3xl z-30 pointer-events-none animate-pulse" />
+              <span className="text-[10px] uppercase tracking-widest font-medium mt-2 text-white/80">
+                Aujourd'hui
+              </span>
             )}
           </div>
         </Link>

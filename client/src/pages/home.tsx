@@ -1,27 +1,41 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { AdventCard } from "@/components/advent-card";
-import { Settings } from "lucide-react";
+import { Settings, Calendar as CalendarIcon, Info } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { adventData } from "@/lib/advent-data";
+import generatedImage from '@assets/generated_images/subtle_paper_texture_background_with_gold_speckles.png';
+
 
 export default function Home() {
+  // State for Free Mode (persisted in localStorage ideally, simplified here)
   const [isFreeMode, setIsFreeMode] = useState(true);
-  const [currentDate] = useState(new Date("2025-12-05"));
+  
+  // Mock current date for prototype purposes (Simulate Dec 10th for example, or use real date)
+  // For this prototype, let's default to Dec 5th so some are open, some locked if strict mode is on.
+  const [currentDate] = useState(new Date("2025-12-05")); 
+
+  const days = Array.from({ length: 24 }, (_, i) => i + 1);
 
   const isLocked = (day: number) => {
     if (isFreeMode) return false;
-    const simulatedDay = currentDate.getDate();
-    const simulatedMonth = currentDate.getMonth();
-    if (simulatedMonth !== 11) return true;
+    // Check if day is in the future relative to currentDate
+    // Note: Month is 0-indexed in JS Date (0 = Jan, 11 = Dec)
+    // We are comparing day numbers directly for simplicity in this prototype
+    const simulatedDay = currentDate.getDate(); 
+    const simulatedMonth = currentDate.getMonth(); // 11 is Dec
+
+    // If it's not December, lock everything (unless Free Mode)
+    if (simulatedMonth !== 11) return true; 
+    
     return day > simulatedDay;
   };
 
@@ -30,156 +44,83 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
-      {/* Header */}
-      <header className="bg-white shadow-sm border-b border-border/20">
-        <div className="container mx-auto px-4 py-6 flex justify-between items-center max-w-6xl">
-          <h1 className="text-2xl md:text-3xl font-sans font-bold text-primary">
-            Calendrier de l'Avent chrétien
-          </h1>
+    <div className="min-h-screen bg-background relative overflow-hidden">
+      {/* Background Texture */}
+      <div 
+        className="absolute inset-0 opacity-40 pointer-events-none mix-blend-multiply"
+        style={{ 
+          backgroundImage: `url(${generatedImage})`,
+          backgroundSize: 'cover'
+        }}
+      />
+
+      <div className="relative z-10 container mx-auto px-4 py-8 max-w-2xl">
+        {/* Header */}
+        <header className="flex justify-between items-center mb-12">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white shadow-lg">
+              <CalendarIcon className="w-5 h-5" />
+            </div>
+            <h1 className="text-2xl font-serif font-bold text-primary tracking-tight">
+              En Attendant Noël
+            </h1>
+          </div>
+
           <Dialog>
             <DialogTrigger asChild>
-              <Button variant="ghost" size="icon" className="text-primary hover:bg-primary/5">
-                <Settings className="w-6 h-6" />
+              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary">
+                <Settings className="w-5 h-5" />
               </Button>
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
                 <DialogTitle>Paramètres</DialogTitle>
+                <DialogDescription>
+                  Personnalisez votre expérience de l'Avent.
+                </DialogDescription>
               </DialogHeader>
               <div className="flex items-center justify-between py-4">
                 <div className="space-y-0.5">
-                  <Label htmlFor="free-mode">Mode Libre</Label>
-                  <p className="text-sm text-muted-foreground">Ouvrir toutes les cases</p>
+                  <Label htmlFor="free-mode" className="text-base font-medium">Mode Libre</Label>
+                  <p className="text-sm text-muted-foreground">
+                    Ouvrir toutes les cases sans attendre la date.
+                  </p>
                 </div>
-                <Switch id="free-mode" checked={isFreeMode} onCheckedChange={setIsFreeMode} />
+                <Switch
+                  id="free-mode"
+                  checked={isFreeMode}
+                  onCheckedChange={setIsFreeMode}
+                />
               </div>
             </DialogContent>
           </Dialog>
+        </header>
+
+        {/* Introduction */}
+        <div className="text-center mb-12 space-y-2">
+          <p className="text-muted-foreground italic font-serif text-lg">
+            "Préparez le chemin du Seigneur"
+          </p>
+          <div className="w-16 h-1 bg-accent/30 mx-auto rounded-full" />
         </div>
-      </header>
 
-      {/* Main Content - Grid */}
-      <main className="flex-1 relative py-12 px-4">
-        {/* Snow Dots Background Effect */}
-        <div className="absolute inset-0 pointer-events-none" 
-             style={{ 
-               backgroundImage: 'radial-gradient(#FFF 2px, transparent 2.5px)', 
-               backgroundSize: '30px 30px', 
-               opacity: 0.3 
-             }} 
-        />
-
-        <div className="relative z-10 container mx-auto max-w-6xl">
-          <div className="grid grid-cols-4 gap-4">
-            {/* Row 1: 1, 2, 3, 4 */}
-            {[1, 2, 3, 4].map(day => {
-              const data = adventData.find(d => d.day === day);
-              return (
-                <AdventCard
-                  key={day}
-                  day={day}
-                  isLocked={isLocked(day)}
-                  isToday={isToday(day)}
-                  color={data?.color || 'white'}
-                  size={data?.size}
-                />
-              );
-            })}
-
-            {/* Row 2: 5, 6, 7, 8 */}
-            {[5, 6, 7, 8].map(day => {
-              const data = adventData.find(d => d.day === day);
-              return (
-                <AdventCard
-                  key={day}
-                  day={day}
-                  isLocked={isLocked(day)}
-                  isToday={isToday(day)}
-                  color={data?.color || 'white'}
-                  size={data?.size}
-                />
-              );
-            })}
-
-            {/* Row 3: 9, 10, 11, 12 */}
-            {[9, 10, 11, 12].map(day => {
-              const data = adventData.find(d => d.day === day);
-              return (
-                <AdventCard
-                  key={day}
-                  day={day}
-                  isLocked={isLocked(day)}
-                  isToday={isToday(day)}
-                  color={data?.color || 'white'}
-                  size={data?.size}
-                />
-              );
-            })}
-
-            {/* Row 4: 13, 14, 15, 16 */}
-            {[13, 14, 15, 16].map(day => {
-              const data = adventData.find(d => d.day === day);
-              return (
-                <AdventCard
-                  key={day}
-                  day={day}
-                  isLocked={isLocked(day)}
-                  isToday={isToday(day)}
-                  color={data?.color || 'white'}
-                  size={data?.size}
-                />
-              );
-            })}
-
-            {/* Row 5: 17, 18, 19, 20 */}
-            {[17, 18, 19, 20].map(day => {
-              const data = adventData.find(d => d.day === day);
-              return (
-                <AdventCard
-                  key={day}
-                  day={day}
-                  isLocked={isLocked(day)}
-                  isToday={isToday(day)}
-                  color={data?.color || 'white'}
-                  size={data?.size}
-                />
-              );
-            })}
-
-            {/* Row 6: 21, 22, 23 */}
-            {[21, 22, 23].map(day => {
-              const data = adventData.find(d => d.day === day);
-              return (
-                <AdventCard
-                  key={day}
-                  day={day}
-                  isLocked={isLocked(day)}
-                  isToday={isToday(day)}
-                  color={data?.color || 'white'}
-                  size={data?.size}
-                />
-              );
-            })}
-
-            {/* Row 7: 24 (large, full width) */}
-            <div className="col-span-4">
-              {(() => {
-                const data = adventData.find(d => d.day === 24);
-                return (
-                  <AdventCard
-                    day={24}
-                    isLocked={isLocked(24)}
-                    isToday={isToday(24)}
-                    color={data?.color || 'white'}
-                    size={data?.size}
-                  />
-                );
-              })()}
-            </div>
-          </div>
+        {/* Calendar Grid */}
+        <div className="grid grid-cols-3 sm:grid-cols-4 gap-4 sm:gap-6">
+          {days.map((day) => (
+            <AdventCard
+              key={day}
+              day={day}
+              isLocked={isLocked(day)}
+              isToday={isToday(day)}
+            />
+          ))}
         </div>
-      </main>
+
+        {/* Footer */}
+        <footer className="mt-16 text-center text-sm text-muted-foreground/60 pb-8">
+          <p>Un compagnon pour votre marche vers Noël.</p>
+        </footer>
+      </div>
     </div>
   );
 }
