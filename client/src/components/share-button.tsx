@@ -43,7 +43,7 @@ export function ShareButton({ title, day }: ShareButtonProps) {
   };
 
   const shareLinks = {
-    twitter: `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(currentUrl)}`,
+    x: `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(currentUrl)}`,
     facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentUrl)}`,
     whatsapp: `https://wa.me/?text=${encodeURIComponent(shareText + " " + currentUrl)}`,
   };
@@ -91,15 +91,15 @@ export function ShareButton({ title, day }: ShareButtonProps) {
 
         <DropdownMenuItem asChild>
           <a 
-            href={shareLinks.twitter} 
+            href={shareLinks.x} 
             target="_blank" 
             rel="noopener noreferrer"
             className="cursor-pointer"
           >
             <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7" />
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.514l-5.106-6.694-5.829 6.694h-3.328l7.691-8.793-8.156-10.707h6.655l4.872 6.443 5.329-6.443zM16.369 20.033h1.83L5.75 4.091H3.804l12.565 15.942z"/>
             </svg>
-            <span>Twitter</span>
+            <span>X</span>
           </a>
         </DropdownMenuItem>
 
