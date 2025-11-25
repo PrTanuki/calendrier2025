@@ -1,6 +1,7 @@
 import { useRoute, Link } from "wouter";
 import { adventData } from "@/lib/advent-data";
 import { Footer } from "@/components/footer";
+import { ProgressBar } from "@/components/progress-bar";
 import { motion } from "framer-motion";
 import { ArrowLeft, BookOpen, Flame, HandHeart } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -44,6 +45,8 @@ export default function DayView() {
           backgroundSize: 'cover'
         }}
       />
+
+      <ProgressBar currentDay={dayId} />
 
       <div className="relative z-10 flex-1 max-w-md mx-auto w-full min-h-screen flex flex-col">
         <header className="p-6 flex justify-between items-center">

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { AdventCard } from "@/components/advent-card";
 import { Footer } from "@/components/footer";
+import { ProgressBar } from "@/components/progress-bar";
 import { Settings, Calendar as CalendarIcon } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
@@ -47,20 +48,22 @@ export default function Home() {
         }}
       />
 
+      <ProgressBar />
+
       <div className="relative z-10 flex-1 container mx-auto px-4 py-8 max-w-2xl flex flex-col">
         <header className="flex justify-between items-center mb-12">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white shadow-lg">
+            <div className="w-10 h-10 rounded-full bg-[hsl(var(--color-advent-card))] flex items-center justify-center text-white shadow-lg">
               <CalendarIcon className="w-5 h-5" />
             </div>
-            <h1 className="text-2xl font-serif font-bold text-primary tracking-tight">
+            <h1 className="text-2xl font-serif font-bold text-[hsl(var(--color-advent-card))] tracking-tight">
               En Attendant Noël
             </h1>
           </div>
 
           <Dialog>
             <DialogTrigger asChild>
-              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary">
+              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-[hsl(var(--color-advent-card))]">
                 <Settings className="w-5 h-5" />
               </Button>
             </DialogTrigger>
