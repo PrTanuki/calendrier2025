@@ -1,7 +1,8 @@
 import { useRoute, Link } from "wouter";
 import { adventData } from "@/lib/advent-data";
+import { Footer } from "@/components/footer";
 import { motion } from "framer-motion";
-import { ArrowLeft, BookOpen, Flame, HandHeart, Share2 } from "lucide-react";
+import { ArrowLeft, BookOpen, Flame, HandHeart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import generatedImage from '@assets/generated_images/subtle_paper_texture_background_with_gold_speckles.png';
 import confetti from "canvas-confetti";
@@ -13,16 +14,12 @@ export default function DayView() {
   const data = adventData.find((d) => d.day === dayId);
 
   useEffect(() => {
-    // Small celebration effect on mount
     const duration = 1000;
-    const end = Date.now() + duration;
-
-    // Only minimal confetti, gentle
     confetti({
       particleCount: 30,
       spread: 50,
       origin: { y: 0.6 },
-      colors: ['#D4AF37', '#B22222', '#FFF9F3'],
+      colors: ['#FF6B6B', '#FF69B4', '#FFA500', '#2D7A5C'],
       disableForReducedMotion: true
     });
   }, [dayId]);
@@ -39,8 +36,8 @@ export default function DayView() {
   }
 
   return (
-    <div className="min-h-screen bg-background relative">
-       <div 
+    <div className="min-h-screen bg-background relative flex flex-col">
+      <div 
         className="absolute inset-0 opacity-30 pointer-events-none mix-blend-multiply"
         style={{ 
           backgroundImage: `url(${generatedImage})`,
@@ -48,8 +45,7 @@ export default function DayView() {
         }}
       />
 
-      <div className="relative z-10 max-w-md mx-auto min-h-screen flex flex-col">
-        {/* Header Navigation */}
+      <div className="relative z-10 flex-1 max-w-md mx-auto w-full min-h-screen flex flex-col">
         <header className="p-6 flex justify-between items-center">
           <Link href="/">
             <Button variant="ghost" size="icon" className="rounded-full hover:bg-muted/50">
@@ -59,12 +55,9 @@ export default function DayView() {
           <span className="font-serif font-bold text-primary/80 tracking-widest uppercase text-sm">
             {dayId} Décembre
           </span>
-          <Button variant="ghost" size="icon" className="rounded-full hover:bg-muted/50 opacity-0 pointer-events-none">
-             <Share2 className="w-5 h-5" />
-          </Button>
+          <div className="w-10" />
         </header>
 
-        {/* Main Content */}
         <main className="flex-1 px-8 pb-12 flex flex-col justify-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -76,30 +69,42 @@ export default function DayView() {
             </h1>
 
             <div className="space-y-10">
-              {/* Reading */}
               <motion.div 
                 className="bg-white/60 backdrop-blur-sm p-6 rounded-2xl border border-border/50 shadow-sm"
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.2 }}
               >
-                <div className="flex items-center gap-3 mb-3 text-secondary">
+                <div className="flex items-center gap-3 mb-3 text-primary font-bold">
                   <BookOpen className="w-5 h-5" />
-                  <h3 className="font-serif font-semibold uppercase tracking-wider text-xs">Parole</h3>
+                  <h3 className="font-serif uppercase tracking-wider text-xs">Lecture</h3>
                 </div>
-                <p className="text-lg font-medium text-foreground/90 font-serif italic">
-                  "{data.reading}"
+                <p className="text-lg font-medium text-foreground/90 font-serif">
+                  {data.reading}
                 </p>
               </motion.div>
 
-              {/* Meditation */}
+              {data.keyUnderstanding && (
+                <motion.div 
+                  className="pl-4 border-l-2 border-accent/50"
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.3 }}
+                >
+                  <h3 className="font-serif font-semibold uppercase tracking-wider text-xs text-muted-foreground mb-2">Clé de compréhension</h3>
+                  <p className="text-muted-foreground leading-relaxed">
+                    {data.keyUnderstanding}
+                  </p>
+                </motion.div>
+              )}
+
               <motion.div 
                 className="pl-4 border-l-2 border-accent"
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.4 }}
               >
-                 <div className="flex items-center gap-3 mb-2 text-accent">
+                <div className="flex items-center gap-3 mb-2 text-accent">
                   <Flame className="w-5 h-5" />
                   <h3 className="font-serif font-semibold uppercase tracking-wider text-xs">Méditation</h3>
                 </div>
@@ -108,14 +113,13 @@ export default function DayView() {
                 </p>
               </motion.div>
 
-              {/* Gesture */}
               <motion.div 
                 className="bg-secondary/5 p-6 rounded-2xl border border-secondary/10"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.6 }}
               >
-                 <div className="flex items-center gap-3 mb-3 text-primary">
+                <div className="flex items-center gap-3 mb-3 text-primary">
                   <HandHeart className="w-5 h-5" />
                   <h3 className="font-serif font-semibold uppercase tracking-wider text-xs">Geste Concret</h3>
                 </div>
@@ -123,24 +127,41 @@ export default function DayView() {
                   {data.gesture}
                 </p>
               </motion.div>
+
+              {data.goFurther && (
+                <motion.div 
+                  className="pl-4 border-l-2 border-muted"
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.7 }}
+                >
+                  <h3 className="font-serif font-semibold uppercase tracking-wider text-xs text-muted-foreground mb-2">Pour aller plus loin</h3>
+                  <p className="text-muted-foreground/80 text-sm leading-relaxed italic">
+                    {data.goFurther}
+                  </p>
+                </motion.div>
+              )}
             </div>
           </motion.div>
         </main>
 
-        {/* Navigation Footer (Optional - Next/Prev) */}
-        <footer className="p-6 flex justify-between items-center text-sm font-serif text-muted-foreground/50">
-           {dayId > 1 ? (
-             <Link href={`/day/${dayId - 1}`}>
-               <span className="hover:text-primary cursor-pointer transition-colors">← Jour {dayId - 1}</span>
-             </Link>
-           ) : <span />}
-           
-           {dayId < 24 ? (
-             <Link href={`/day/${dayId + 1}`}>
-               <span className="hover:text-primary cursor-pointer transition-colors">Jour {dayId + 1} →</span>
-             </Link>
-           ) : <span />}
+        <footer className="p-6 flex justify-between items-center text-sm font-serif text-muted-foreground/50 border-t border-border/30">
+          {dayId > 1 ? (
+            <Link href={`/day/${dayId - 1}`}>
+              <span className="hover:text-primary cursor-pointer transition-colors">← Jour {dayId - 1}</span>
+            </Link>
+          ) : <span />}
+          
+          {dayId < 24 ? (
+            <Link href={`/day/${dayId + 1}`}>
+              <span className="hover:text-primary cursor-pointer transition-colors">Jour {dayId + 1} →</span>
+            </Link>
+          ) : <span />}
         </footer>
+      </div>
+
+      <div className="relative z-10">
+        <Footer />
       </div>
     </div>
   );
