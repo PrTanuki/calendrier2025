@@ -8,7 +8,6 @@ export interface DayContent {
   meditation: string;
   gesture: string;
   color: CardColor;
-  customText?: string;
   size?: CardSize;
 }
 
@@ -47,8 +46,7 @@ export const adventData: DayContent[] = [
     meditation: "Choisis un conflit que tu peux apaiser.",
     gesture: "Fais le premier pas, même minuscule.",
     color: 'green',
-    customText: "C'est Noël !",
-    size: 'medium'
+    size: 'small'
   },
   {
     day: 5,
@@ -111,8 +109,7 @@ export const adventData: DayContent[] = [
     meditation: "C'est dans le murmure d'une brise légère que Dieu se révèle.",
     gesture: "Coupe toute distraction (téléphone, musique) pendant 15 minutes.",
     color: 'pink',
-    customText: "Joyeux Noël",
-    size: 'medium'
+    size: 'small'
   },
   {
     day: 12,
@@ -220,7 +217,6 @@ export const adventData: DayContent[] = [
     meditation: "La nuit n'est jamais totale.",
     gesture: "Lis un texte d'espérance ou écoute une musique qui t'élève.",
     color: 'pink',
-    customText: "Ho ho ho!",
     size: 'small'
   },
   {

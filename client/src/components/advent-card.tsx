@@ -9,7 +9,6 @@ interface AdventCardProps {
   isLocked: boolean;
   isToday: boolean;
   color: CardColor;
-  customText?: string;
   size?: CardSize;
 }
 
@@ -27,7 +26,7 @@ const sizeMap = {
   large: "h-40",
 };
 
-export function AdventCard({ day, isLocked, isToday, color, customText, size = 'small' }: AdventCardProps) {
+export function AdventCard({ day, isLocked, isToday, color, size = 'small' }: AdventCardProps) {
   return (
     <motion.div
       whileHover={!isLocked ? { scale: 1.02 } : {}}
@@ -55,16 +54,9 @@ export function AdventCard({ day, isLocked, isToday, color, customText, size = '
               colorMap[color]
             )}
           >
-            {/* Custom Text (e.g. "C'est Noël!") */}
-            {customText ? (
-              <span className={cn("font-sans font-semibold tracking-tight text-center leading-tight z-20 drop-shadow-md px-3", size === 'medium' ? "text-2xl" : "text-3xl")}>
-                {customText}
-              </span>
-            ) : (
-              <span className={cn("font-sans font-bold z-20", size === 'large' ? "text-7xl" : "text-5xl")}>
-                {day}
-              </span>
-            )}
+            <span className={cn("font-sans font-bold z-20", size === 'large' ? "text-7xl" : "text-5xl")}>
+              {day}
+            </span>
             
             {/* Today Indicator */}
             {isToday && (

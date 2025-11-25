@@ -82,7 +82,6 @@ export default function Home() {
                   isLocked={isLocked(day)}
                   isToday={isToday(day)}
                   color={data?.color || 'white'}
-                  customText={data?.customText}
                   size={data?.size}
                 />
               );
@@ -98,7 +97,6 @@ export default function Home() {
                   isLocked={isLocked(day)}
                   isToday={isToday(day)}
                   color={data?.color || 'white'}
-                  customText={data?.customText}
                   size={data?.size}
                 />
               );
@@ -114,7 +112,6 @@ export default function Home() {
                   isLocked={isLocked(day)}
                   isToday={isToday(day)}
                   color={data?.color || 'white'}
-                  customText={data?.customText}
                   size={data?.size}
                 />
               );
@@ -130,7 +127,6 @@ export default function Home() {
                   isLocked={isLocked(day)}
                   isToday={isToday(day)}
                   color={data?.color || 'white'}
-                  customText={data?.customText}
                   size={data?.size}
                 />
               );
@@ -146,7 +142,6 @@ export default function Home() {
                   isLocked={isLocked(day)}
                   isToday={isToday(day)}
                   color={data?.color || 'white'}
-                  customText={data?.customText}
                   size={data?.size}
                 />
               );
@@ -162,7 +157,6 @@ export default function Home() {
                   isLocked={isLocked(day)}
                   isToday={isToday(day)}
                   color={data?.color || 'white'}
-                  customText={data?.customText}
                   size={data?.size}
                 />
               );
@@ -178,7 +172,6 @@ export default function Home() {
                     isLocked={isLocked(24)}
                     isToday={isToday(24)}
                     color={data?.color || 'white'}
-                    customText={data?.customText}
                     size={data?.size}
                   />
                 );
