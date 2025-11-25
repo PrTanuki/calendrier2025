@@ -86,10 +86,13 @@ export default function DayView() {
                     <BookOpen className="w-5 h-5 text-[hsl(var(--color-advent-card))]" />
                     <h3 className="font-serif font-bold uppercase tracking-wider text-xs text-foreground/80">Lecture</h3>
                   </div>
-                  <TextToSpeechButton text={data.reading} />
+                  <TextToSpeechButton text={`${data.reading}. ${data.verse}`} />
                 </div>
-                <p className="text-base font-semibold text-foreground leading-relaxed">
+                <p className="text-sm font-semibold text-foreground/70 mb-3">
                   {data.reading}
+                </p>
+                <p className="text-base font-semibold text-foreground leading-relaxed italic">
+                  {data.verse}
                 </p>
               </motion.div>
 
