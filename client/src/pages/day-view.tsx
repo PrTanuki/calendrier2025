@@ -3,6 +3,7 @@ import { adventData } from "@/lib/advent-data";
 import { Footer } from "@/components/footer";
 import { ProgressBar } from "@/components/progress-bar";
 import { ShareButton } from "@/components/share-button";
+import { TextToSpeechButton } from "@/components/text-to-speech-button";
 import { motion } from "framer-motion";
 import { ArrowLeft, BookOpen, Flame, HandHeart, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -80,9 +81,12 @@ export default function DayView() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.2 }}
               >
-                <div className="flex items-center gap-3 mb-4">
-                  <BookOpen className="w-5 h-5 text-[hsl(var(--color-advent-card))]" />
-                  <h3 className="font-serif font-bold uppercase tracking-wider text-xs text-foreground/80">Lecture</h3>
+                <div className="flex items-center justify-between gap-3 mb-4">
+                  <div className="flex items-center gap-3">
+                    <BookOpen className="w-5 h-5 text-[hsl(var(--color-advent-card))]" />
+                    <h3 className="font-serif font-bold uppercase tracking-wider text-xs text-foreground/80">Lecture</h3>
+                  </div>
+                  <TextToSpeechButton text={data.reading} />
                 </div>
                 <p className="text-base font-semibold text-foreground leading-relaxed">
                   {data.reading}
