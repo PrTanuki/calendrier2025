@@ -2,6 +2,7 @@ import { useRoute, Link } from "wouter";
 import { adventData } from "@/lib/advent-data";
 import { Footer } from "@/components/footer";
 import { ProgressBar } from "@/components/progress-bar";
+import { ShareButton } from "@/components/share-button";
 import { motion } from "framer-motion";
 import { ArrowLeft, BookOpen, Flame, HandHeart, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -58,7 +59,7 @@ export default function DayView() {
           <span className="font-serif font-bold text-[hsl(var(--color-advent-card))] tracking-widest uppercase text-sm">
             {dayId} Décembre
           </span>
-          <div className="w-10" />
+          <ShareButton title={data.title} day={dayId} />
         </header>
 
         <main className="flex-1 px-6 pb-12 flex flex-col justify-center">
