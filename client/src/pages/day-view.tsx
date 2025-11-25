@@ -3,7 +3,7 @@ import { adventData } from "@/lib/advent-data";
 import { Footer } from "@/components/footer";
 import { ProgressBar } from "@/components/progress-bar";
 import { motion } from "framer-motion";
-import { ArrowLeft, BookOpen, Flame, HandHeart } from "lucide-react";
+import { ArrowLeft, BookOpen, Flame, HandHeart, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import generatedImage from '@assets/generated_images/subtle_paper_texture_background_with_gold_speckles.png';
 import confetti from "canvas-confetti";
@@ -149,6 +149,22 @@ export default function DayView() {
                   </p>
                 </motion.div>
               )}
+
+              {/* Home Button */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.8 }}
+              >
+                <Link href="/">
+                  <Button 
+                    className="w-full bg-[hsl(var(--color-advent-card))] hover:bg-[hsl(var(--color-advent-card))] hover:opacity-90 text-white font-semibold py-3 rounded-xl flex items-center justify-center gap-2"
+                  >
+                    <Home className="w-4 h-4" />
+                    Retour à l'accueil
+                  </Button>
+                </Link>
+              </motion.div>
             </div>
           </motion.div>
         </main>
