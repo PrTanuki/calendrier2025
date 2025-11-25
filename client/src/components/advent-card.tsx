@@ -9,15 +9,7 @@ interface AdventCardProps {
   isToday: boolean;
 }
 
-const colorClasses = ["advent-red", "advent-pink", "advent-orange", "advent-green"];
-
-function getColorClass(day: number): string {
-  return colorClasses[(day - 1) % colorClasses.length];
-}
-
 export function AdventCard({ day, isLocked, isToday }: AdventCardProps) {
-  const colorClass = getColorClass(day);
-
   return (
     <motion.div
       whileHover={!isLocked ? { scale: 1.05, y: -5 } : {}}
@@ -36,12 +28,7 @@ export function AdventCard({ day, isLocked, isToday }: AdventCardProps) {
         </div>
       ) : (
         <Link href={`/day/${day}`}>
-          <div
-            className={cn(
-              "aspect-square rounded-2xl flex flex-col items-center justify-center border-0 relative overflow-hidden cursor-pointer transition-all shadow-md hover:shadow-lg",
-              colorClass
-            )}
-          >
+          <div className="advent-card aspect-square rounded-2xl flex flex-col items-center justify-center border-0 relative overflow-hidden cursor-pointer transition-all shadow-md hover:shadow-lg group">
             {/* Decorative star */}
             <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
               <Star className="w-4 h-4 fill-white text-white" />

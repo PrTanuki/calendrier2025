@@ -50,7 +50,7 @@
 }
 
 :root {
-  /* Christmas Palette - Vibrant & Joyful */
+  /* Soft Christmas Palette */
   --background: 38 60% 94%;
   --foreground: 0 0% 13%;
 
@@ -81,11 +81,8 @@
 
   --radius: 0.75rem;
 
-  /* Advent Calendar Colors - Extracted from reference image */
-  --color-advent-red: 0 84% 60%;
-  --color-advent-pink: 339 84% 58%;
-  --color-advent-orange: 29 88% 68%;
-  --color-advent-green: 174 28% 43%;
+  /* Soft Sage Green for all advent cards */
+  --color-advent-card: 140 20% 65%;
 }
 
 .dark {
@@ -130,19 +127,7 @@
   }
 }
 
-/* Advent Card Color Classes */
-.advent-red {
-  @apply bg-[hsl(var(--color-advent-red))] text-white;
-}
-
-.advent-pink {
-  @apply bg-[hsl(var(--color-advent-pink))] text-white;
-}
-
-.advent-orange {
-  @apply bg-[hsl(var(--color-advent-orange))] text-white;
-}
-
-.advent-green {
-  @apply bg-[hsl(var(--color-advent-green))] text-white;
+/* Advent Card Color */
+.advent-card {
+  @apply bg-[hsl(var(--color-advent-card))] text-white;
 }
