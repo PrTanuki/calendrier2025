@@ -49,94 +49,99 @@ export default function DayView() {
         <header className="p-6 flex justify-between items-center">
           <Link href="/">
             <Button variant="ghost" size="icon" className="rounded-full hover:bg-muted/50">
-              <ArrowLeft className="w-6 h-6 text-primary" />
+              <ArrowLeft className="w-6 h-6 text-[hsl(var(--color-advent-card))]" />
             </Button>
           </Link>
-          <span className="font-serif font-bold text-primary/80 tracking-widest uppercase text-sm">
+          <span className="font-serif font-bold text-[hsl(var(--color-advent-card))] tracking-widest uppercase text-sm">
             {dayId} Décembre
           </span>
           <div className="w-10" />
         </header>
 
-        <main className="flex-1 px-8 pb-12 flex flex-col justify-center">
+        <main className="flex-1 px-6 pb-12 flex flex-col justify-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
           >
-            <h1 className="text-4xl md:text-5xl font-serif font-bold text-primary mb-8 leading-tight text-center">
+            <h1 className="text-4xl md:text-5xl font-serif font-bold text-[hsl(var(--color-advent-card))] mb-10 leading-tight text-center">
               {data.title}
             </h1>
 
-            <div className="space-y-10">
+            <div className="space-y-8">
+              {/* Reading */}
               <motion.div 
-                className="bg-white/60 backdrop-blur-sm p-6 rounded-2xl border border-border/50 shadow-sm"
+                className="bg-white p-6 rounded-2xl shadow-md border-l-4 border-[hsl(var(--color-advent-card))]"
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.2 }}
               >
-                <div className="flex items-center gap-3 mb-3 text-primary font-bold">
-                  <BookOpen className="w-5 h-5" />
-                  <h3 className="font-serif uppercase tracking-wider text-xs">Lecture</h3>
+                <div className="flex items-center gap-3 mb-4">
+                  <BookOpen className="w-5 h-5 text-[hsl(var(--color-advent-card))]" />
+                  <h3 className="font-serif font-bold uppercase tracking-wider text-xs text-foreground/80">Lecture</h3>
                 </div>
-                <p className="text-lg font-medium text-foreground/90 font-serif">
+                <p className="text-base font-semibold text-foreground leading-relaxed">
                   {data.reading}
                 </p>
               </motion.div>
 
+              {/* Key Understanding */}
               {data.keyUnderstanding && (
                 <motion.div 
-                  className="pl-4 border-l-2 border-accent/50"
+                  className="bg-white p-6 rounded-2xl shadow-md border-l-4 border-accent"
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.3 }}
                 >
-                  <h3 className="font-serif font-semibold uppercase tracking-wider text-xs text-muted-foreground mb-2">Clé de compréhension</h3>
-                  <p className="text-muted-foreground leading-relaxed">
+                  <h3 className="font-serif font-bold uppercase tracking-wider text-xs text-foreground/70 mb-3">Clé de compréhension</h3>
+                  <p className="text-foreground leading-relaxed">
                     {data.keyUnderstanding}
                   </p>
                 </motion.div>
               )}
 
+              {/* Meditation */}
               <motion.div 
-                className="pl-4 border-l-2 border-accent"
+                className="bg-white p-6 rounded-2xl shadow-md border-l-4 border-[hsl(var(--color-advent-card))]"
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.4 }}
               >
-                <div className="flex items-center gap-3 mb-2 text-accent">
-                  <Flame className="w-5 h-5" />
-                  <h3 className="font-serif font-semibold uppercase tracking-wider text-xs">Méditation</h3>
+                <div className="flex items-center gap-3 mb-4">
+                  <Flame className="w-5 h-5 text-[hsl(var(--color-advent-card))]" />
+                  <h3 className="font-serif font-bold uppercase tracking-wider text-xs text-foreground/80">Méditation</h3>
                 </div>
-                <p className="text-muted-foreground text-lg leading-relaxed">
+                <p className="text-base text-foreground leading-relaxed">
                   {data.meditation}
                 </p>
               </motion.div>
 
+              {/* Concrete Gesture */}
               <motion.div 
-                className="bg-secondary/5 p-6 rounded-2xl border border-secondary/10"
+                className="bg-white p-6 rounded-2xl shadow-md border-l-4 border-[hsl(var(--color-advent-card))]"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.6 }}
               >
-                <div className="flex items-center gap-3 mb-3 text-primary">
-                  <HandHeart className="w-5 h-5" />
-                  <h3 className="font-serif font-semibold uppercase tracking-wider text-xs">Geste Concret</h3>
+                <div className="flex items-center gap-3 mb-4">
+                  <HandHeart className="w-5 h-5 text-[hsl(var(--color-advent-card))]" />
+                  <h3 className="font-serif font-bold uppercase tracking-wider text-xs text-foreground/80">Geste Concret</h3>
                 </div>
-                <p className="text-foreground font-medium">
+                <p className="text-base font-medium text-foreground leading-relaxed">
                   {data.gesture}
                 </p>
               </motion.div>
 
+              {/* Go Further */}
               {data.goFurther && (
                 <motion.div 
-                  className="pl-4 border-l-2 border-muted"
+                  className="bg-white/70 p-6 rounded-2xl shadow-sm border border-accent/20"
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.7 }}
                 >
-                  <h3 className="font-serif font-semibold uppercase tracking-wider text-xs text-muted-foreground mb-2">Pour aller plus loin</h3>
-                  <p className="text-muted-foreground/80 text-sm leading-relaxed italic">
+                  <h3 className="font-serif font-bold uppercase tracking-wider text-xs text-foreground/70 mb-3">Pour aller plus loin</h3>
+                  <p className="text-foreground/80 text-sm leading-relaxed italic">
                     {data.goFurther}
                   </p>
                 </motion.div>
@@ -145,16 +150,16 @@ export default function DayView() {
           </motion.div>
         </main>
 
-        <footer className="p-6 flex justify-between items-center text-sm font-serif text-muted-foreground/50 border-t border-border/30">
+        <footer className="p-6 flex justify-between items-center text-xs font-serif text-foreground/60 border-t border-border/30">
           {dayId > 1 ? (
             <Link href={`/day/${dayId - 1}`}>
-              <span className="hover:text-primary cursor-pointer transition-colors">← Jour {dayId - 1}</span>
+              <span className="hover:text-[hsl(var(--color-advent-card))] cursor-pointer transition-colors font-semibold">← Jour {dayId - 1}</span>
             </Link>
           ) : <span />}
           
           {dayId < 24 ? (
             <Link href={`/day/${dayId + 1}`}>
-              <span className="hover:text-primary cursor-pointer transition-colors">Jour {dayId + 1} →</span>
+              <span className="hover:text-[hsl(var(--color-advent-card))] cursor-pointer transition-colors font-semibold">Jour {dayId + 1} →</span>
             </Link>
           ) : <span />}
         </footer>
