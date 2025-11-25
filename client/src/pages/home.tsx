@@ -1,41 +1,46 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { AdventCard } from "@/components/advent-card";
-import { Settings, Calendar as CalendarIcon, Info } from "lucide-react";
+import { Settings } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import generatedImage from '@assets/generated_images/subtle_paper_texture_background_with_gold_speckles.png';
+import { adventData } from "@/lib/advent-data";
 
+// CSS Light String Component
+const Lights = () => (
+  <div className="absolute left-8 top-0 bottom-0 w-px bg-white/30 hidden md:block">
+    {Array.from({ length: 20 }).map((_, i) => (
+      <div
+        key={i}
+        className="absolute w-4 h-6 rounded-full"
+        style={{
+          top: `${i * 5 + 2}%`,
+          left: '-8px',
+          backgroundColor: ['#EE5555', '#FFBB88', '#F6A8C8', '#FDFBF7'][i % 4],
+          boxShadow: `0 0 10px ${['#EE5555', '#FFBB88', '#F6A8C8', '#FDFBF7'][i % 4]}`,
+          transform: `rotate(${i % 2 === 0 ? 15 : -15}deg)`,
+        }}
+      />
+    ))}
+  </div>
+);
 
 export default function Home() {
-  // State for Free Mode (persisted in localStorage ideally, simplified here)
   const [isFreeMode, setIsFreeMode] = useState(true);
-  
-  // Mock current date for prototype purposes (Simulate Dec 10th for example, or use real date)
-  // For this prototype, let's default to Dec 5th so some are open, some locked if strict mode is on.
-  const [currentDate] = useState(new Date("2025-12-05")); 
-
-  const days = Array.from({ length: 24 }, (_, i) => i + 1);
+  const [currentDate] = useState(new Date("2025-12-05"));
 
   const isLocked = (day: number) => {
     if (isFreeMode) return false;
-    // Check if day is in the future relative to currentDate
-    // Note: Month is 0-indexed in JS Date (0 = Jan, 11 = Dec)
-    // We are comparing day numbers directly for simplicity in this prototype
-    const simulatedDay = currentDate.getDate(); 
-    const simulatedMonth = currentDate.getMonth(); // 11 is Dec
-
-    // If it's not December, lock everything (unless Free Mode)
-    if (simulatedMonth !== 11) return true; 
-    
+    const simulatedDay = currentDate.getDate();
+    const simulatedMonth = currentDate.getMonth();
+    if (simulatedMonth !== 11) return true;
     return day > simulatedDay;
   };
 
@@ -44,83 +49,95 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-background relative overflow-hidden">
-      {/* Background Texture */}
-      <div 
-        className="absolute inset-0 opacity-40 pointer-events-none mix-blend-multiply"
-        style={{ 
-          backgroundImage: `url(${generatedImage})`,
-          backgroundSize: 'cover'
-        }}
-      />
-
-      <div className="relative z-10 container mx-auto px-4 py-8 max-w-2xl">
-        {/* Header */}
-        <header className="flex justify-between items-center mb-12">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white shadow-lg">
-              <CalendarIcon className="w-5 h-5" />
-            </div>
-            <h1 className="text-2xl font-serif font-bold text-primary tracking-tight">
-              En Attendant Noël
-            </h1>
-          </div>
-
-          <Dialog>
+    <div className="min-h-screen bg-background flex flex-col md:flex-row overflow-hidden">
+      
+      {/* Sidebar (Desktop) / Header (Mobile) */}
+      <aside className="bg-primary w-full md:w-[300px] lg:w-[400px] relative flex-shrink-0 p-8 flex flex-col md:justify-center z-20 shadow-xl">
+        <Lights />
+        
+        {/* Mobile Settings Trigger */}
+        <div className="absolute top-4 right-4 md:hidden">
+           <Dialog>
             <DialogTrigger asChild>
-              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary">
+              <Button variant="ghost" size="icon" className="text-white/70 hover:text-white hover:bg-white/10">
+                <Settings className="w-6 h-6" />
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Paramètres</DialogTitle>
+              </DialogHeader>
+              <div className="flex items-center justify-between py-4">
+                <div className="space-y-0.5">
+                  <Label htmlFor="free-mode">Mode Libre</Label>
+                  <p className="text-sm text-muted-foreground">Ouvrir tout</p>
+                </div>
+                <Switch id="free-mode" checked={isFreeMode} onCheckedChange={setIsFreeMode} />
+              </div>
+            </DialogContent>
+          </Dialog>
+        </div>
+
+        <div className="relative z-10 md:pl-12 text-center md:text-left mt-8 md:mt-0">
+          <h1 className="text-white font-sans font-bold text-3xl md:text-6xl uppercase tracking-widest leading-tight md:vertical-rl md:-rotate-180 md:h-[600px] md:flex md:items-center drop-shadow-lg">
+            Calendrier <br className="md:hidden"/> de l'Avent
+          </h1>
+          <p className="text-white/60 text-sm md:mt-4 md:absolute md:bottom-8 md:left-20 md:transform md:rotate-0 uppercase tracking-widest">
+            Du 1er au 24 Décembre
+          </p>
+        </div>
+        
+        {/* Desktop Settings Trigger (Bottom Left) */}
+        <div className="absolute bottom-8 left-8 hidden md:block">
+           <Dialog>
+            <DialogTrigger asChild>
+              <Button variant="ghost" size="icon" className="text-white/50 hover:text-white hover:bg-white/10">
                 <Settings className="w-5 h-5" />
               </Button>
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
                 <DialogTitle>Paramètres</DialogTitle>
-                <DialogDescription>
-                  Personnalisez votre expérience de l'Avent.
-                </DialogDescription>
               </DialogHeader>
               <div className="flex items-center justify-between py-4">
-                <div className="space-y-0.5">
-                  <Label htmlFor="free-mode" className="text-base font-medium">Mode Libre</Label>
-                  <p className="text-sm text-muted-foreground">
-                    Ouvrir toutes les cases sans attendre la date.
-                  </p>
+                 <div className="space-y-0.5">
+                  <Label htmlFor="free-mode-desktop">Mode Libre</Label>
                 </div>
-                <Switch
-                  id="free-mode"
-                  checked={isFreeMode}
-                  onCheckedChange={setIsFreeMode}
-                />
+                <Switch id="free-mode-desktop" checked={isFreeMode} onCheckedChange={setIsFreeMode} />
               </div>
             </DialogContent>
           </Dialog>
-        </header>
-
-        {/* Introduction */}
-        <div className="text-center mb-12 space-y-2">
-          <p className="text-muted-foreground italic font-serif text-lg">
-            "Préparez le chemin du Seigneur"
-          </p>
-          <div className="w-16 h-1 bg-accent/30 mx-auto rounded-full" />
         </div>
+      </aside>
 
-        {/* Calendar Grid */}
-        <div className="grid grid-cols-3 sm:grid-cols-4 gap-4 sm:gap-6">
-          {days.map((day) => (
-            <AdventCard
-              key={day}
-              day={day}
-              isLocked={isLocked(day)}
-              isToday={isToday(day)}
-            />
-          ))}
+      {/* Main Content - Grid */}
+      <main className="flex-1 overflow-y-auto h-screen relative">
+        {/* Snow Dots Background Effect */}
+        <div className="absolute inset-0 pointer-events-none" 
+             style={{ 
+               backgroundImage: 'radial-gradient(#FFF 2px, transparent 2.5px)', 
+               backgroundSize: '30px 30px', 
+               opacity: 0.4 
+             }} 
+        />
+
+        <div className="container mx-auto px-4 py-8 md:p-12 max-w-5xl">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+            {adventData.map((data) => (
+              <AdventCard
+                key={data.day}
+                day={data.day}
+                isLocked={isLocked(data.day)}
+                isToday={isToday(data.day)}
+                color={data.color}
+                image={data.image}
+                colSpan={data.colSpan}
+                customText={data.customText}
+              />
+            ))}
+          </div>
         </div>
-
-        {/* Footer */}
-        <footer className="mt-16 text-center text-sm text-muted-foreground/60 pb-8">
-          <p>Un compagnon pour votre marche vers Noël.</p>
-        </footer>
-      </div>
+      </main>
     </div>
   );
 }
