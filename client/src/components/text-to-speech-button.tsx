@@ -23,9 +23,19 @@ export function TextToSpeechButton({ text, disabled = false }: TextToSpeechButto
     } else {
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = "fr-FR";
-      utterance.rate = 0.9;
-      utterance.pitch = 1;
+      utterance.rate = 0.85;
+      utterance.pitch = 1.1;
       utterance.volume = 1;
+
+      // Try to use a natural voice if available
+      const voices = window.speechSynthesis.getVoices();
+      const frenchVoice = voices.find(voice => 
+        voice.lang.includes('fr') && (voice.name.includes('Natural') || voice.name.includes('Google'))
+      ) || voices.find(voice => voice.lang.includes('fr'));
+      
+      if (frenchVoice) {
+        utterance.voice = frenchVoice;
+      }
 
       utterance.onend = () => setIsPlaying(false);
       utterance.onerror = () => setIsPlaying(false);
