@@ -46,19 +46,12 @@
   --font-sans: 'Inter', sans-serif;
   --font-serif: 'Playfair Display', serif;
   
-  --radius: 0.5rem;
+  --radius: 0.75rem;
 }
 
 :root {
-  /* Modern Christmas Palette
-     Red: #B22222 -> 0 67% 42%
-     Green: #006400 -> 120 100% 20%
-     Gold: #D4AF37 -> 45 66% 52%
-     Background: #FFF9F3 -> 30 100% 98%
-     Text: #222222 -> 0 0% 13%
-  */
-  
-  --background: 30 100% 98%;
+  /* Christmas Palette - Vibrant & Joyful */
+  --background: 38 60% 94%;
   --foreground: 0 0% 13%;
 
   --card: 0 0% 100%;
@@ -67,30 +60,35 @@
   --popover: 0 0% 100%;
   --popover-foreground: 0 0% 13%;
 
-  --primary: 0 67% 42%; /* Deep Red */
-  --primary-foreground: 0 0% 98%;
+  --primary: 0 0% 13%;
+  --primary-foreground: 0 0% 100%;
 
-  --secondary: 120 100% 20%; /* Forest Green */
-  --secondary-foreground: 0 0% 98%;
+  --secondary: 0 0% 13%;
+  --secondary-foreground: 0 0% 100%;
 
   --muted: 30 20% 90%;
   --muted-foreground: 0 0% 40%;
 
-  --accent: 45 66% 52%; /* Gold */
+  --accent: 45 85% 65%;
   --accent-foreground: 0 0% 13%;
 
   --destructive: 0 84% 60%;
-  --destructive-foreground: 0 0% 98%;
+  --destructive-foreground: 0 0% 100%;
 
   --border: 30 20% 90%;
   --input: 30 20% 90%;
-  --ring: 45 66% 52%;
+  --ring: 45 85% 65%;
 
   --radius: 0.75rem;
+
+  /* Advent Calendar Colors - Extracted from reference image */
+  --color-advent-red: 0 84% 60%;
+  --color-advent-pink: 339 84% 58%;
+  --color-advent-orange: 29 88% 68%;
+  --color-advent-green: 174 28% 43%;
 }
 
 .dark {
-  /* Dark mode isn't explicitly requested but let's provide safe fallbacks or just mirror light for now as it's a specific theme */
   --background: 0 0% 10%;
   --foreground: 30 100% 98%;
 
@@ -100,8 +98,8 @@
   --popover: 0 0% 13%;
   --popover-foreground: 30 100% 98%;
 
-  --primary: 0 67% 50%;
-  --primary-foreground: 0 0% 98%;
+  --primary: 30 100% 70%;
+  --primary-foreground: 0 0% 13%;
 
   --secondary: 120 60% 30%;
   --secondary-foreground: 0 0% 98%;
@@ -109,7 +107,7 @@
   --muted: 0 0% 20%;
   --muted-foreground: 0 0% 60%;
 
-  --accent: 45 66% 52%;
+  --accent: 45 85% 65%;
   --accent-foreground: 0 0% 13%;
 
   --destructive: 0 62% 30%;
@@ -117,7 +115,7 @@
 
   --border: 0 0% 20%;
   --input: 0 0% 20%;
-  --ring: 45 66% 52%;
+  --ring: 45 85% 65%;
 }
 
 @layer base {
@@ -130,4 +128,21 @@
   h1, h2, h3, h4, h5, h6 {
     @apply font-serif;
   }
+}
+
+/* Advent Card Color Classes */
+.advent-red {
+  @apply bg-[hsl(var(--color-advent-red))] text-white;
+}
+
+.advent-pink {
+  @apply bg-[hsl(var(--color-advent-pink))] text-white;
+}
+
+.advent-orange {
+  @apply bg-[hsl(var(--color-advent-orange))] text-white;
+}
+
+.advent-green {
+  @apply bg-[hsl(var(--color-advent-green))] text-white;
 }
