@@ -1,0 +1,63 @@
+Cadrage du projet — Application Calendrier de l’Avent chrétien
+
+L’application est un calendrier de l’Avent chrétien moderne, composé de 24 jours (du 1er au 24 décembre). Chaque jour contient trois éléments :
+
+Une lecture biblique,
+
+Une méditation brève,
+
+Un geste concret à accomplir.
+
+L’objectif n’est pas la gamification mais une expérience spirituelle douce, simple et profonde, centrée sur la préparation de Noël.
+
+Objectif général
+
+Créer une application web/mobile minimaliste permettant à l’utilisateur de cliquer chaque jour sur une case du calendrier de l’Avent pour révéler son contenu, présenté dans un style chaleureux, moderne et typé Noël. Le ton général doit être contemplatif, accessible, non culpabilisant et adapté à un usage personnel.
+
+Fonctionnalités principales
+
+Écran d’accueil – Présentation du calendrier de l’Avent (grille des 24 jours). – Style Noël moderne : rouge profond, vert sapin, doré subtil, fond chaud crème. – Cases verrouillées ou non selon la date réelle (si activé). – Animation légère d’ouverture au clic.
+
+Écran Jour Chaque jour affiche : – Titre du jour (ex : « Réveille-toi »), – Lecture biblique, – Méditation courte (1-2 phrases), – Geste concret du jour. Mise en page épurée, lisible, inspirante.
+
+Mode “libre” ou mode “jour par jour” – Libre : l’utilisateur peut consulter n’importe quel jour. – Jour par jour : les cases ne s’ouvrent qu’en fonction de la date du calendrier. Comportement au choix dans les paramètres.
+
+Ambiance visuelle – Palette Noël moderne : rouge brique, vert profond, doré mat, blanc chaud. – Illustrations légères (icônes flocons, étoiles, branchages discrets). – Typo élégante pour les titres + typographie lisible pour les textes.
+
+Animations – Effet d’ouverture des cases (flip, fade ou pop léger). – Petite lueur dorée sur les cartes débloquées.
+
+Public cible
+
+– Chrétiens désirant un calendrier spirituel simple. – Personnes en recherche intérieure voulant un accompagnement structuré mais accessible. – Utilisateurs sur mobile principalement.
+
+Ton & philosophie
+
+– Moderne, doux, non kitsch. – Pas de moralisation, pas de surcharge religieuse. – Approche : sobriété, beauté, profondeur, simplicité. – Le contenu quotidien doit donner un sentiment de présence, d’espérance et de paix.
+
+Structure du contenu
+
+Chaque jour est structuré ainsi :
+
+Titre : 2 à 4 mots, tonalité contemplative.
+
+Lecture biblique : référence courte.
+
+Méditation : phrase profonde, simple, accessible.
+
+Geste concret : petite action réaliste (2-30 minutes).
+
+Les 24 contenus sont fournis et doivent être intégrés tels quels.
+
+Comportements attendus pour l’IA
+
+– Générer le design complet du front-end (mise en page, style, animation). – Générer le code ou la structure logique (React, Vue, Flutter, HTML/JS…). – Structurer l’interface selon le thème et les choix design. – Intégrer automatiquement les 24 jours avec la bonne structure. – Proposer si besoin un mode clair/sombre (facultatif). – Gérer l’ouverture/fermeture des cartes.
+
+Positionnement émotionnel
+
+L’application doit évoquer :
+
+– chaleur, – simplicité, – paix intérieure, – modernité, – contemplation, – joie humble de Noël.
+
+Rien de criard ou de superflu.
+
+{ "app": { "id": "christian_advent_calendar", "name": "Calendrier de l’Avent chrétien", "description": "Un calendrier de l’Avent chrétien simple et profond, avec une proposition par jour : Parole, méditation et petit geste concret.", "version": "1.0.0" }, "ui": { "theme": "christmas_modern", "colors": { "primary": "#B22222", "secondary": "#006400", "accent_gold": "#D4AF37", "background": "#FFF9F3", "card_background": "#FFFFFF", "text_primary": "#222222", "text_muted": "#555555" }, "typography": { "title_font": "Playfair Display", "body_font": "Inter" }, "layout": { "card_shape": "rounded", "card_radius": 16, "day_grid": { "columns": 4, "rows": 6, "order": "1-24" } } }, "calendar": { "start_date": "2025-12-01", "end_date": "2025-12-24", "days": [ { "day": 1, "title": "Réveille-toi", "reading": "Romains 13, 11-12", "meditation": "Décide de vivre les jours qui viennent comme un chemin, pas une course.", "gesture": "Arrête-toi 2 minutes en silence avant de commencer la journée." }, { "day": 2, "title": "Prépare un lieu", "reading": "Isaïe 40, 3", "meditation": "Qu’est-ce qui fait obstacle dans ta vie intérieure ? Nommer suffit déjà.", "gesture": "Range un petit coin de ta maison comme un symbole." }, { "day": 3, "title": "Dieu se fait proche", "reading": "Deutéronome 30, 14", "meditation": "Dieu parle souvent dans le simple.", "gesture": "Un message sincère à quelqu’un que tu négliges." }, { "day": 4, "title": "La paix commence par toi", "reading": "Matthieu 5, 9", "meditation": "Choisis un conflit que tu peux apaiser.", "gesture": "Fais le premier pas, même minuscule." }, { "day": 5, "title": "Dieu passe par le fragile", "reading": "Isaïe 11, 1", "meditation": "Ta faiblesse est un lieu où Dieu travaille.", "gesture": "Note une fragilité que tu acceptes d’offrir." }, { "day": 6, "title": "Ne crains pas", "reading": "Luc 1, 30", "meditation": "Écoute en toi ce qui tremble et ce qui appelle.", "gesture": "Un acte simple de courage aujourd’hui." }, { "day": 7, "title": "La joie est une décision", "reading": "Philippiens 4, 4", "meditation": "Tu peux choisir un angle de regard différent.", "gesture": "Note 3 petites joies du jour." }, { "day": 8, "title": "Dieu visite les humbles", "reading": "Luc 1, 46-48 (Magnificat)", "meditation": "L’humilité n’est pas la petitesse mais la vérité.", "gesture": "Un service discret sans le dire." }, { "day": 9, "title": "Patience", "reading": "Jacques 5, 7-8", "meditation": "L’Avent n’est pas pressé.", "gesture": "Aujourd’hui, fais une action lentement en conscience." }, { "day": 10, "title": "Convertis ton regard", "reading": "Marc 1, 15", "meditation": "Conversion = revenir vers la source.", "gesture": "Coupe 15 min de réseaux et respire." }, { "day": 11, "title": "La lumière dans l’ombre", "reading": "Isaïe 9, 1", "meditation": "Où est ta zone d’ombre en ce moment ?", "gesture": "Allume une bougie ce soir." }, { "day": 12, "title": "Choisis l’espérance", "reading": "Romains 15, 13", "meditation": "L’espérance est un muscle.", "gesture": "Écris une promesse que tu te fais pour 2026." }, { "day": 13, "title": "Soyez prêts", "reading": "Luc 12, 35-36", "meditation": "L’attention est une prière.", "gesture": "Fais un geste gratuit envers un inconnu." }, { "day": 14, "title": "Dieu se cache dans le quotidien", "reading": "Matthieu 25, 35-40", "meditation": "Le Christ se fait rencontrer dans l’autre.", "gesture": "Appelle quelqu’un de seul." }, { "day": 15, "title": "Le silence parle", "reading": "1 Rois 19, 11-13", "meditation": "Le murmure discret de Dieu.", "gesture": "5 minutes de silence volontaire." }, { "day": 16, "title": "L’amour comme point de départ", "reading": "1 Corinthiens 13, 4-7", "meditation": "Choisis une seule manière d’être plus aimant aujourd’hui.", "gesture": "Encourage quelqu’un." }, { "day": 17, "title": "Accueillir au lieu de contrôler", "reading": "Luc 1, 38", "meditation": "Le “oui” de Marie n’était pas confortable.", "gesture": "Dis oui à une chose que tu repousses." }, { "day": 18, "title": "Marcher avec confiance", "reading": "Psaume 23", "meditation": "Dieu est là même dans ta fatigue.", "gesture": "Une marche légère en laissant tomber le bruit mental." }, { "day": 19, "title": "Donner du sens", "reading": "Jean 1, 1-5", "meditation": "La Parole éclaire tout ce qui existe.", "gesture": "Note ce qui donne du sens à ta vie." }, { "day": 20, "title": "Veiller", "reading": "Marc 13, 33", "meditation": "Veiller = garder le cœur ouvert.", "gesture": "Ce soir, relis ta journée avec gratitude." }, { "day": 21, "title": "La vérité libère", "reading": "Jean 8, 32", "meditation": "Choisis une vérité à affronter.", "gesture": "Acte concret de mise en ordre (paperasse, message, geste)." }, { "day": 22, "title": "Dieu vient dans la simplicité", "reading": "Luc 2, 7", "meditation": "La crèche n’a rien d’extraordinaire, pourtant tout commence là.", "gesture": "Simplifie une chose dans ta journée." }, { "day": 23, "title": "L’attente devient accueil", "reading": "Luc 2, 10-11", "meditation": "La joie n’est pas forcée, elle se reçoit.", "gesture": "Prépare un espace symbolique chez toi (crèche, bougie…)." }, { "day": 24, "title": "Dieu se fait enfant", "reading": "Jean 1, 14", "meditation": "Dieu se fait vulnérable pour être accessible.", "gesture": "Prie simplement : “Viens éclairer ma vie.”" } ] } }
