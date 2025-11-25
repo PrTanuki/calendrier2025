@@ -54,9 +54,9 @@ export function ShareButton({ title, day }: ShareButtonProps) {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button 
-          variant="outline" 
+          variant="default"
           size="sm" 
-          className="gap-2 border-[hsl(var(--color-advent-card))]/30 hover:bg-[hsl(var(--color-advent-card))]/5 text-[hsl(var(--color-advent-card))]"
+          className="gap-2 bg-[hsl(var(--color-advent-card))] hover:bg-[hsl(var(--color-advent-card))]/90 text-white font-semibold shadow-md"
         >
           <Share2 className="w-4 h-4" />
           <span className="text-xs">Partager</span>
