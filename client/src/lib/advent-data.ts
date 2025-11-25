@@ -1,14 +1,3 @@
-import ornamentImg from '@assets/generated_images/flat_vector_red_christmas_ornament_on_pink_background.png';
-import treeImg from '@assets/generated_images/flat_vector_green_christmas_tree_on_orange_background.png';
-import sweaterImg from '@assets/generated_images/flat_vector_red_christmas_sweater_on_white_background.png';
-import snowflakeImg from '@assets/generated_images/flat_vector_snowflake_on_red_background.png';
-import reindeerImg from '@assets/generated_images/flat_vector_reindeer_face_on_green_background.png';
-import snowmanImg from '@assets/generated_images/flat_vector_snowman_on_green_background.png';
-import stockingImg from '@assets/generated_images/flat_vector_christmas_stocking_on_orange_background.png';
-import sleighImg from '@assets/generated_images/flat_vector_sleigh_with_gifts_on_white_background.png';
-import wreathImg from '@assets/generated_images/flat_vector_christmas_wreath_on_red_background.png';
-import candyCaneImg from '@assets/generated_images/flat_vector_candy_cane_on_pink_background.png';
-
 export type CardColor = 'red' | 'pink' | 'green' | 'orange' | 'white';
 
 export interface DayContent {
@@ -19,8 +8,7 @@ export interface DayContent {
   gesture: string;
   color: CardColor;
   colSpan?: number;
-  image?: string;
-  customText?: string; // For "C'est Noël!", "Joyeux Noël", etc. overrides
+  customText?: string;
 }
 
 export const adventData: DayContent[] = [
@@ -36,19 +24,17 @@ export const adventData: DayContent[] = [
     day: 2,
     title: "Prépare un lieu",
     reading: "Isaïe 40, 3",
-    meditation: "Qu’est-ce qui fait obstacle dans ta vie intérieure ? Nommer suffit déjà.",
+    meditation: "Qu'est-ce qui fait obstacle dans ta vie intérieure ? Nommer suffit déjà.",
     gesture: "Range un petit coin de ta maison comme un symbole.",
-    color: 'pink',
-    image: ornamentImg
+    color: 'pink'
   },
   {
     day: 3,
     title: "Dieu se fait proche",
     reading: "Deutéronome 30, 14",
     meditation: "Dieu parle souvent dans le simple.",
-    gesture: "Un message sincère à quelqu’un que tu négliges.",
-    color: 'orange',
-    image: treeImg
+    gesture: "Un message sincère à quelqu'un que tu négliges.",
+    color: 'orange'
   },
   {
     day: 4,
@@ -65,16 +51,15 @@ export const adventData: DayContent[] = [
     title: "Dieu passe par le fragile",
     reading: "Isaïe 11, 1",
     meditation: "Ta faiblesse est un lieu où Dieu travaille.",
-    gesture: "Note une fragilité que tu acceptes d’offrir.",
-    color: 'white',
-    image: sweaterImg
+    gesture: "Note une fragilité que tu acceptes d'offrir.",
+    color: 'white'
   },
   {
     day: 6,
     title: "Ne crains pas",
     reading: "Luc 1, 30",
     meditation: "Écoute en toi ce qui tremble et ce qui appelle.",
-    gesture: "Un acte simple de courage aujourd’hui.",
+    gesture: "Un acte simple de courage aujourd'hui.",
     color: 'green'
   },
   {
@@ -91,8 +76,7 @@ export const adventData: DayContent[] = [
     reading: "Jacques 5, 7",
     meditation: "La patience n'est pas une perte de temps, c'est une maturation.",
     gesture: "Plante une graine ou arrose une plante avec attention.",
-    color: 'red',
-    image: snowflakeImg
+    color: 'red'
   },
   {
     day: 9,
@@ -126,8 +110,7 @@ export const adventData: DayContent[] = [
     reading: "Galates 6, 2",
     meditation: "Nous ne sommes pas faits pour marcher seuls.",
     gesture: "Prie pour une personne qui traverse une épreuve.",
-    color: 'red',
-    image: wreathImg
+    color: 'red'
   },
   {
     day: 13,
@@ -135,8 +118,7 @@ export const adventData: DayContent[] = [
     reading: "1 Samuel 16, 7",
     meditation: "L'essentiel est invisible pour les yeux.",
     gesture: "Fais un compliment sincère sur une qualité intérieure d'un proche.",
-    color: 'pink',
-    image: candyCaneImg
+    color: 'pink'
   },
   {
     day: 14,
@@ -144,8 +126,7 @@ export const adventData: DayContent[] = [
     reading: "Matthieu 11, 29",
     meditation: "La vraie force n'écrase pas, elle relève.",
     gesture: "Réponds avec douceur à une contrariété.",
-    color: 'green',
-    image: reindeerImg
+    color: 'green'
   },
   {
     day: 15,
@@ -177,8 +158,7 @@ export const adventData: DayContent[] = [
     reading: "Psaume 23, 1",
     meditation: "Lâcher prise, c'est laisser Dieu tenir.",
     gesture: "Confie une inquiétude à Dieu et décide de ne plus t'en tourmenter aujourd'hui.",
-    color: 'orange',
-    image: stockingImg
+    color: 'orange'
   },
   {
     day: 19,
@@ -186,8 +166,7 @@ export const adventData: DayContent[] = [
     reading: "2 Corinthiens 9, 7",
     meditation: "Donner rend plus heureux que recevoir.",
     gesture: "Donne quelque chose (temps, argent, objet) à quelqu'un qui en a besoin.",
-    color: 'green',
-    image: snowmanImg
+    color: 'green'
   },
   {
     day: 20,
@@ -230,6 +209,6 @@ export const adventData: DayContent[] = [
     gesture: "Participe à une veillée ou prends un temps de silence devant la crèche.",
     color: 'white',
     colSpan: 2,
-    image: sleighImg
+    customText: "24"
   }
 ];

@@ -9,7 +9,6 @@ interface AdventCardProps {
   isLocked: boolean;
   isToday: boolean;
   color: CardColor;
-  image?: string;
   colSpan?: number;
   customText?: string;
 }
@@ -22,7 +21,7 @@ const colorMap = {
   white: "bg-white text-primary",
 };
 
-export function AdventCard({ day, isLocked, isToday, color, image, colSpan = 1, customText }: AdventCardProps) {
+export function AdventCard({ day, isLocked, isToday, color, colSpan = 1, customText }: AdventCardProps) {
   return (
     <motion.div
       whileHover={!isLocked ? { scale: 1.02 } : {}}
@@ -47,36 +46,18 @@ export function AdventCard({ day, isLocked, isToday, color, image, colSpan = 1, 
           <div
             className={cn(
               "h-full w-full rounded-[2rem] flex flex-col relative overflow-hidden cursor-pointer shadow-sm hover:shadow-md transition-all",
-              "min-h-[120px]", // Minimum height
-              colorMap[color],
-              customText ? "items-center justify-center p-4" : "p-3"
+              "min-h-[120px] items-center justify-center",
+              colorMap[color]
             )}
           >
-            {/* Number Position - Varies based on image presence */}
-            {!customText && (
-              <span className={cn(
-                "font-sans font-bold text-2xl absolute z-20",
-                image ? "top-3 right-4" : "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-5xl"
-              )}>
-                {day}
-              </span>
-            )}
-
-            {/* Image / Illustration */}
-            {image && (
-              <div className="absolute inset-0 flex items-center justify-center p-6">
-                <img 
-                  src={image} 
-                  alt={`Day ${day}`} 
-                  className="w-full h-full object-contain drop-shadow-sm transform transition-transform group-hover:scale-110" 
-                />
-              </div>
-            )}
-
             {/* Custom Text (e.g. "C'est Noël!") */}
-            {customText && (
-              <span className="font-sans text-3xl font-medium tracking-tight text-center leading-tight z-20 drop-shadow-md">
+            {customText ? (
+              <span className="font-sans text-2xl md:text-3xl font-medium tracking-tight text-center leading-tight z-20 drop-shadow-md px-2">
                 {customText}
+              </span>
+            ) : (
+              <span className="font-sans font-bold text-5xl md:text-6xl z-20">
+                {day}
               </span>
             )}
             
