@@ -32,7 +32,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       {/* Header */}
-      <header className="bg-white shadow-sm border-b border-border/20 sticky top-0 z-50">
+      <header className="bg-white shadow-sm border-b border-border/20">
         <div className="container mx-auto px-4 py-6 flex justify-between items-center max-w-7xl">
           <h1 className="text-2xl md:text-3xl font-sans font-bold text-primary">
             Calendrier de l'Avent chrétien
@@ -60,7 +60,7 @@ export default function Home() {
       </header>
 
       {/* Main Content - Grid */}
-      <main className="flex-1 relative">
+      <main className="flex-1 relative py-16 px-4">
         {/* Snow Dots Background Effect */}
         <div className="absolute inset-0 pointer-events-none" 
              style={{ 
@@ -70,18 +70,30 @@ export default function Home() {
              }} 
         />
 
-        <div className="relative z-10 container mx-auto px-4 py-12 max-w-7xl">
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+        <div className="relative z-10 container mx-auto max-w-5xl">
+          <div className="grid grid-cols-4 gap-6 auto-rows-max">
             {adventData.map((data) => (
-              <AdventCard
-                key={data.day}
-                day={data.day}
-                isLocked={isLocked(data.day)}
-                isToday={isToday(data.day)}
-                color={data.color}
-                colSpan={data.colSpan}
-                customText={data.customText}
-              />
+              data.day === 24 ? (
+                <div key={data.day} className="col-span-4 flex justify-center">
+                  <AdventCard
+                    day={data.day}
+                    isLocked={isLocked(data.day)}
+                    isToday={isToday(data.day)}
+                    color={data.color}
+                    customText={data.customText}
+                    largeCard={true}
+                  />
+                </div>
+              ) : (
+                <AdventCard
+                  key={data.day}
+                  day={data.day}
+                  isLocked={isLocked(data.day)}
+                  isToday={isToday(data.day)}
+                  color={data.color}
+                  customText={data.customText}
+                />
+              )
             ))}
           </div>
         </div>

@@ -7,7 +7,6 @@ export interface DayContent {
   meditation: string;
   gesture: string;
   color: CardColor;
-  colSpan?: number;
   customText?: string;
 }
 
@@ -42,9 +41,7 @@ export const adventData: DayContent[] = [
     reading: "Matthieu 5, 9",
     meditation: "Choisis un conflit que tu peux apaiser.",
     gesture: "Fais le premier pas, même minuscule.",
-    color: 'green',
-    colSpan: 2,
-    customText: "C'est Noël !"
+    color: 'green'
   },
   {
     day: 5,
@@ -100,9 +97,7 @@ export const adventData: DayContent[] = [
     reading: "1 Rois 19, 12",
     meditation: "C'est dans le murmure d'une brise légère que Dieu se révèle.",
     gesture: "Coupe toute distraction (téléphone, musique) pendant 15 minutes.",
-    color: 'pink',
-    colSpan: 2,
-    customText: "Joyeux Noël"
+    color: 'pink'
   },
   {
     day: 12,
@@ -198,8 +193,7 @@ export const adventData: DayContent[] = [
     reading: "Isaïe 9, 5",
     meditation: "La nuit n'est jamais totale.",
     gesture: "Lis un texte d'espérance ou écoute une musique qui t'élève.",
-    color: 'pink',
-    customText: "Ho ho ho!"
+    color: 'pink'
   },
   {
     day: 24,
@@ -207,8 +201,6 @@ export const adventData: DayContent[] = [
     reading: "Luc 2, 11",
     meditation: "Il est là, au cœur de ta vie.",
     gesture: "Participe à une veillée ou prends un temps de silence devant la crèche.",
-    color: 'white',
-    colSpan: 2,
-    customText: "24"
+    color: 'white'
   }
 ];

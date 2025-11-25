@@ -9,8 +9,8 @@ interface AdventCardProps {
   isLocked: boolean;
   isToday: boolean;
   color: CardColor;
-  colSpan?: number;
   customText?: string;
+  largeCard?: boolean;
 }
 
 const colorMap = {
@@ -21,42 +21,42 @@ const colorMap = {
   white: "bg-white text-primary",
 };
 
-export function AdventCard({ day, isLocked, isToday, color, colSpan = 1, customText }: AdventCardProps) {
+export function AdventCard({ day, isLocked, isToday, color, customText, largeCard = false }: AdventCardProps) {
   return (
     <motion.div
       whileHover={!isLocked ? { scale: 1.02 } : {}}
       whileTap={!isLocked ? { scale: 0.98 } : {}}
-      className={cn(
-        colSpan === 2 ? "col-span-2" : "col-span-1"
-      )}
+      className="w-full"
     >
       {isLocked ? (
         <div className={cn(
-          "h-full w-full rounded-[2rem] flex flex-col items-center justify-center relative overflow-hidden group cursor-not-allowed transition-all aspect-square min-h-[120px]",
+          "w-full rounded-[2rem] flex flex-col items-center justify-center relative overflow-hidden group cursor-not-allowed transition-all",
+          largeCard ? "aspect-video p-8" : "aspect-square p-6",
           "bg-muted opacity-80"
         )}>
           <div className="absolute inset-0 bg-black/5" />
-          <span className="text-3xl font-sans font-bold text-muted-foreground/50 relative z-10">
+          <span className={cn("font-sans font-bold text-muted-foreground/50 relative z-10", largeCard ? "text-6xl" : "text-4xl")}>
             {day}
           </span>
-          <Lock className="w-5 h-5 text-muted-foreground/40 mt-2 relative z-10" />
+          <Lock className="w-6 h-6 text-muted-foreground/40 mt-4 relative z-10" />
         </div>
       ) : (
-        <Link href={`/day/${day}`} className="block h-full">
+        <Link href={`/day/${day}`} className="block w-full">
           <div
             className={cn(
-              "h-full w-full rounded-[2rem] flex flex-col relative overflow-hidden cursor-pointer shadow-sm hover:shadow-md transition-all",
-              "min-h-[120px] items-center justify-center",
+              "w-full rounded-[2rem] flex flex-col relative overflow-hidden cursor-pointer shadow-sm hover:shadow-md transition-all",
+              largeCard ? "aspect-video p-8" : "aspect-square p-6",
+              "items-center justify-center",
               colorMap[color]
             )}
           >
             {/* Custom Text (e.g. "C'est Noël!") */}
             {customText ? (
-              <span className="font-sans text-2xl md:text-3xl font-medium tracking-tight text-center leading-tight z-20 drop-shadow-md px-2">
+              <span className={cn("font-sans font-medium tracking-tight text-center leading-tight z-20 drop-shadow-md px-2", largeCard ? "text-4xl" : "text-2xl")}>
                 {customText}
               </span>
             ) : (
-              <span className="font-sans font-bold text-5xl md:text-6xl z-20">
+              <span className={cn("font-sans font-bold z-20", largeCard ? "text-7xl" : "text-5xl")}>
                 {day}
               </span>
             )}
